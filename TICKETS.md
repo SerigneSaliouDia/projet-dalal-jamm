@@ -135,9 +135,9 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Saliou — branche `sprint-02/saliou` (~8 h)
 
-- [ ] **S2-SA-1** — `reports/reader.py` : texte dans l'ordre du document (paragraphes + tableaux), cellules fusionnées dédupliquées · ~4 h
-- [ ] **S2-SA-2** — Tester sur 10 DOCX variés et noter les cas problématiques · ~2 h
-- [ ] **S2-SA-3** — Export du texte brut original des 283 rapports vers `data/interim/` (hors Git) · ~2 h
+- [x] **S2-SA-1** — `reports/reader.py` : texte dans l'ordre du document (paragraphes + tableaux), cellules fusionnées dédupliquées · ~4 h
+- [x] **S2-SA-2** — Tester sur 10 DOCX variés et noter les cas problématiques · ~2 h
+- [x] **S2-SA-3** — Export du texte brut original des 283 rapports vers `data/interim/` (hors Git) · ~2 h
 
 ### Manou — branche `sprint-02/manou` (~7 h)
 
