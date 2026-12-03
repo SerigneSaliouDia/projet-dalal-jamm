@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
+from dalal_jamm.linking.matching import normalize_name
 from dalal_jamm.reports.identity import (
-    _normalize_name,
     extract_all_identities,
     extract_identity,
     name_from_filename,
@@ -58,8 +58,8 @@ def test_name_from_filename_no_date():
 
 
 def test_normalize_name_accent_and_order():
-    assert _normalize_name("Maïmouna Ndour") == _normalize_name("NDOUR MAIMOUNA")
+    assert normalize_name("Maïmouna Ndour") == normalize_name("NDOUR MAIMOUNA")
 
 
 def test_normalize_name_apostrophe():
-    assert _normalize_name("N'Diaye") == _normalize_name("Ndiaye")
+    assert normalize_name("N'Diaye") == normalize_name("Ndiaye")
