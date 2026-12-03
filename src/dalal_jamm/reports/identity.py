@@ -10,9 +10,9 @@ Ticket : S3-SA-1
 from __future__ import annotations
 
 import re
-import unicodedata
 from pathlib import Path
 
+from dalal_jamm.linking.matching import normalize_name
 from dalal_jamm.reports.reader import read_docx_ordered
 
 _NAME_PATTERN = re.compile(
@@ -95,17 +95,6 @@ def name_from_filename(path: Path) -> str:
     return cleaned.strip()
 
 
-def _normalize_name(name: str) -> str:
-    """Normalise un nom pour la comparaison (accents, casse, tri alphabétique)."""
-    if not name:
-        return ""
-    text = unicodedata.normalize("NFD", name)
-    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
-    text = text.lower().replace("-", " ").replace(".", " ")
-    text = text.replace("'", "").replace("’", "")
-    return " ".join(sorted(text.split()))
-
-
 def compare_file_vs_document(path: Path) -> dict:
     """Compare le nom du fichier avec le nom extrait du document.
 
@@ -126,7 +115,7 @@ def compare_file_vs_document(path: Path) -> dict:
     doc_age = identities[0]["age"] if identities else None
 
     if file_name and doc_name:
-        name_match = _normalize_name(file_name) == _normalize_name(doc_name)
+        name_match = normalize_name(file_name) == normalize_name(doc_name)
     else:
         name_match = False
 
