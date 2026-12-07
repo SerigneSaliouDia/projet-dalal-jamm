@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-06.
+Motif : scenario synthetique.
+Densite : sein droit type A ; sein gauche type D selon BIRADS.
+Sein droit : pas de masse evidente.
+Sein gauche : opacite fictive decrite pour le test.
+Conclusion : ACR 4C du cote gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

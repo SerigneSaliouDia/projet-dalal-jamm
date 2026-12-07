@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-20.
+Motif : scenario de classification.
+Densite : sein droit type A ; sein gauche type D selon BIRADS.
+Sein droit : pas de masse evidente.
+Sein gauche : description fictive d'une asymetrie.
+Conclusion : BI-RADS 3 a gauche et BI-RADS 1 a droite.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-07.
+Motif : depistage de reference.
+Densite : seins de type A selon BIRADS.
+Sein droit : aucun signe focal dans cet exemple.
+Sein gauche : aucun signe focal dans cet exemple.
+Conclusion : ACR 1 a droite et ACR 1 a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-22.
+Motif : cas synthetique de contradiction.
+Densite : sein droit type B ; sein gauche type C selon BIRADS.
+Sein droit : exemple de compte rendu fictif.
+Sein gauche : exemple de compte rendu fictif.
+Conclusion : ACR 4A et ACR 4B sont tous deux indiques a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-09.
+Motif : scenario d'extraction.
+Densite : seins de type D selon BIRADS.
+Sein droit : description de test, cote droit.
+Sein gauche : description de test, cote gauche.
+Conclusion : classification ACR III bilaterale.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

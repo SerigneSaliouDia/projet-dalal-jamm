@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-12.
+Motif : cas synthetique pour tests.
+Densite : sein droit type A ; sein gauche type C selon BIRADS.
+Sein droit : aucun signe suspect decrit dans ce scenario.
+Sein gauche : anomalie fictive de reference.
+Conclusion : ACR 5 a gauche et ACR 1 a droite.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

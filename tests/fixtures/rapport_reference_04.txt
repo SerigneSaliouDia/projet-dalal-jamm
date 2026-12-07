@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-04.
+Motif : exemple de classification subsequente.
+Densite : sein droit type D ; sein gauche type B selon BIRADS.
+Sein droit : anomalie fictive decrite sans valeur clinique.
+Sein gauche : pas d'asymetrie de densite.
+Conclusion : ACR 4A a droite et ACR 2 a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

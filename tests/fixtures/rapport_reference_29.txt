@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-29.
+Motif : scenario de categories mixtes.
+Densite : sein droit type D ; sein gauche type B selon BIRADS.
+Sein droit : compte rendu fictif, cas de test uniquement.
+Sein gauche : compte rendu fictif, cas de test uniquement.
+Conclusion : ACR 4A a droite et ACR 4C a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

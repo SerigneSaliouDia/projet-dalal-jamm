@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-15.
+Motif : scenario de lateralite.
+Densite : sein droit type B ; sein gauche type D selon BIRADS.
+Sein droit : description fictive de reference.
+Sein gauche : description fictive de reference.
+Conclusion : BI-RADS 4C a droite et BI-RADS 3 a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

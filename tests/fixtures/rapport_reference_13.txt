@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-13.
+Motif : cas synthetique pour tests.
+Densite : sein droit type D ; sein gauche type A selon BIRADS.
+Sein droit : texte de reference pour le cote droit.
+Sein gauche : texte de reference pour le cote gauche.
+Conclusion : BI-RADS 4A a droite.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

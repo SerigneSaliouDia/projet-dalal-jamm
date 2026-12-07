@@ -211,9 +211,9 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Babel — branche `sprint-04/babel` (~7 h)
 
-- [ ] **S4-BA-1** — Enrichir `tests/test_birads.py` (latéralisés, romains, 4A-4C, contradictions) · ~3 h
-- [ ] **S4-BA-2** — Créer 30 rapports FICTIFS de référence dans `tests/fixtures/` · ~3 h
-- [ ] **S4-BA-3** — Enrichir `tests/test_density.py` (D différent de G) · ~1 h
+- [x] **S4-BA-1** — Enrichir `tests/test_birads.py` (latéralisés, romains, 4A-4C, contradictions) · ~3 h
+- [x] **S4-BA-2** — Créer 30 rapports FICTIFS de référence dans `tests/fixtures/` · ~3 h
+- [x] **S4-BA-3** — Enrichir `tests/test_density.py` (D différent de G) · ~1 h
 
 ---
 

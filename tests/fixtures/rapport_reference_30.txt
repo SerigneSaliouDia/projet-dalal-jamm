@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-30.
+Motif : scenario final de reference.
+Densite : sein droit type C ; sein gauche type D selon BIRADS.
+Sein droit : description fictive de reference.
+Sein gauche : description fictive de reference.
+Conclusion : ACR 2 a droite et ACR 5 a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

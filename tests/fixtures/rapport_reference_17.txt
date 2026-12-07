@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-17.
+Motif : cas synthetique pour tests.
+Densite : sein droit type C ; sein gauche type B selon BIRADS.
+Sein droit : opacite fictive de reference.
+Sein gauche : pas d'anomalie focale.
+Conclusion : classe 3 a droite ; classe 1 a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

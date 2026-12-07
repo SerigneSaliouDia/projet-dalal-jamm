@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-10.
+Motif : scenario d'extraction.
+Densite : sein droit type C ; sein gauche type B selon BIRADS.
+Sein droit : exemple fictif avec conclusion localisee.
+Sein gauche : pas de masse.
+Conclusion : ACR IV a droite et ACR II a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

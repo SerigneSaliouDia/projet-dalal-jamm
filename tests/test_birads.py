@@ -34,8 +34,21 @@ def test_bilateral():
 
 
 @XF
-def test_roman_numerals():
-    assert extract_birads("en faveur d'un adenofibrome : bi-rads iii.").global_ == "3"
+@pytest.mark.parametrize(
+    "roman,expected",
+    [("i", "1"), ("ii", "2"), ("iii", "3"), ("iv", "4"), ("v", "5"), ("vi", "6")],
+)
+def test_roman_numerals(roman, expected):
+    r = extract_birads(f"en faveur d'un adenofibrome : bi-rads {roman}.")
+    assert r.global_ == expected
+
+
+@XF
+@pytest.mark.parametrize("subclass", ["4a", "4b", "4c"])
+def test_birads_four_subclasses(subclass):
+    r = extract_birads(f"examen classe acr {subclass} a droite.")
+    assert r.right == subclass.upper()
+    assert r.left is None
 
 
 @XF

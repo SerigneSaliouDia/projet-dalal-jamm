@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-21.
+Motif : cas synthetique de contradiction.
+Densite : seins de type C selon BIRADS.
+Sein droit : description fictive de reference.
+Sein gauche : description fictive de reference.
+Conclusion : deux valeurs ACR 2 puis ACR 3 sont indiquees a droite.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

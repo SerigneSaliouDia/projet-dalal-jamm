@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-03.
+Motif : exploration de reference.
+Densite : sein droit type C ; sein gauche type A selon BIRADS.
+Sein droit : opacite ovalaire decrite pour le test.
+Sein gauche : pas de masse evidente.
+Conclusion : ACR 3 a droite et ACR 1 a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

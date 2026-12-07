@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-28.
+Motif : cas synthetique avec conclusion.
+Densite : sein droit type A ; sein gauche type C selon BIRADS.
+Sein droit : description fictive sans anomalie focale.
+Sein gauche : description fictive pour tester la lateralite.
+Conclusion : ACR 3 du sein gauche, ACR 1 du sein droit.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)
