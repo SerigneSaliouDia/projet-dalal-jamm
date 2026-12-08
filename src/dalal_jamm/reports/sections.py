@@ -19,6 +19,14 @@ _NAME_FIELD = re.compile(r"prenom\s*&\s*nom\s*:")
 _SIGNATURE = re.compile(r"^(dr|pr|docteur|professeur|radiologue)\b")
 MAX_TITLE_LENGTH = 120
 
+_SECTION_PATTERNS: dict[str, re.Pattern] = {
+    "densite": re.compile(r"\bdensite\s*:"),
+    "sein_droit": re.compile(r"\bsein\s+droit\s*:"),
+    "sein_gauche": re.compile(r"\bsein\s+gauche\s*:"),
+    "echo": re.compile(r"\b(?:complement\s+echographique|echographie|echo)\s*:"),
+    "conclusion": re.compile(r"\bconclusion\s*:"),
+}
+
 
 def fold(text: str) -> str:
     """Minuscules sans accents, retours à la ligne conservés (sert à CHERCHER, jamais à stocker)."""
@@ -95,4 +103,24 @@ def split_sections(text_norm: str) -> dict[str, str]:
 
     Ticket : S4-MA-1
     """
-    raise NotImplementedError("S4-MA-1")
+    found: list[tuple[int, int, str]] = []
+    for key, pattern in _SECTION_PATTERNS.items():
+        m = pattern.search(text_norm)
+        if m:
+            found.append((m.start(), m.end(), key))
+
+    found.sort()
+
+    sections = {k: "" for k in SECTION_KEYS}
+
+    if not found:
+        sections["entete"] = text_norm.strip()
+        return sections
+
+    sections["entete"] = text_norm[: found[0][0]].strip()
+
+    for i, (_start, end, key) in enumerate(found):
+        next_start = found[i + 1][0] if i + 1 < len(found) else len(text_norm)
+        sections[key] = text_norm[end:next_start].strip()
+
+    return sections
