@@ -200,9 +200,9 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Saliou — branche `sprint-04/saliou` (~8 h)
 
-- [ ] **S4-SA-1** — Enrichir `tests/test_negation.py` avec les cas de l'audit et de vrais exemples anonymisés · ~3 h
-- [ ] **S4-SA-2** — `reports/normalize.py` : recherche sur le normalisé, stockage sur l'original · ~3 h
-- [ ] **S4-SA-3** — Tests de sections (ordre inversé, rapports multiples) · ~2 h
+- [x] **S4-SA-1** — Enrichir `tests/test_negation.py` avec les cas de l'audit et de vrais exemples anonymisés · ~3 h
+- [x] **S4-SA-2** — `reports/normalize.py` : recherche sur le normalisé, stockage sur l'original · ~3 h
+- [x] **S4-SA-3** — Tests de sections (ordre inversé, rapports multiples) · ~2 h
 
 ### Manou — branche `sprint-04/manou` (~8 h)
 
