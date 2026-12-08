@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-05.
+Motif : scenario synthetique.
+Densite : seins de type C selon BIRADS.
+Sein droit : description fictive de reference.
+Sein gauche : description fictive de reference.
+Conclusion : ACR 4B du sein gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

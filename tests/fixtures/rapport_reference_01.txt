@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-01.
+Motif : depistage de reference.
+Densite : sein droit type A ; sein gauche type B selon BIRADS.
+Sein droit : absence de masse suspecte.
+Sein gauche : absence de masse suspecte.
+Conclusion : examen classe ACR 1 bilateral.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

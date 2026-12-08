@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-16.
+Motif : cas synthetique pour tests.
+Densite : seins de type A selon BIRADS.
+Sein droit : absence de masse.
+Sein gauche : absence de masse.
+Conclusion : ACR 1 bilateral, controle selon le protocole fictif.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-11.
+Motif : cas synthetique pour tests.
+Densite : seins de type B selon BIRADS.
+Sein droit : description fictive, sans recommandation.
+Sein gauche : description fictive, sans recommandation.
+Conclusion : ACR V a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

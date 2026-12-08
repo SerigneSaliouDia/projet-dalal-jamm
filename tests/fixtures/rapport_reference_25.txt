@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-25.
+Motif : scenario avec categorie romaine.
+Densite : sein droit type C ; sein gauche type B selon BIRADS.
+Sein droit : texte fictif de reference.
+Sein gauche : texte fictif de reference.
+Conclusion : BI-RADS III a droite, BI-RADS II a gauche.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-02.
+Motif : controle de reference.
+Densite : seins de type B selon BIRADS.
+Sein droit : absence d'anomalie focale.
+Sein gauche : absence d'anomalie focale.
+Conclusion : examen classe ACR 2 bilateral.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

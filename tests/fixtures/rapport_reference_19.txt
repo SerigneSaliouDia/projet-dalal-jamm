@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-19.
+Motif : scenario de classification.
+Densite : seins de type B selon BIRADS.
+Sein droit : anomalie fictive mentionnee pour le test.
+Sein gauche : pas d'anomalie focale.
+Conclusion : classification BI-RADS IV a droite.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

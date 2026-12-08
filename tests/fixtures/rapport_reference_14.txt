@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-14.
+Motif : scenario de lateralite.
+Densite : seins de type C selon BIRADS.
+Sein droit : pas d'anomalie focale.
+Sein gauche : description fictive de reference.
+Conclusion : BI-RADS 4B a gauche et BI-RADS 2 a droite.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)

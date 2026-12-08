@@ -1,0 +1,8 @@
+MAMMOGRAPHIE BILATERALE
+Dossier FICTIF R-26.
+Motif : scenario avec categorie romaine.
+Densite : seins de type D selon BIRADS.
+Sein droit : exemple fictif sans anomalie focale.
+Sein gauche : exemple fictif sans anomalie focale.
+Conclusion : ACR I bilateral.
+(Rapport FICTIF, cree pour les tests ; aucune donnee reelle.)
