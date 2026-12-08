@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from dalal_jamm.reports.sections import (
+    fold,
     is_mammography,
     report_title,
     split_multiple_reports,
@@ -107,3 +108,46 @@ def test_conclusion_line_is_not_mistaken_for_a_title():
     assert len(blocks) == 2
     assert "Résultat : normal" in blocks[0]  # contient un « : » : ce n'est pas un titre
     assert blocks[1].startswith("Prénom & Nom : B DEUX")
+
+
+MULTI_WITH_INVERSED_ORDERS = """MAMMOGRAPHIE BILATERALE
+Prénom & Nom : TEST UN DATE : 01.01.26
+Densité : seins de type B
+Sein droit : presence d'une masse spiculee.
+Sein gauche : pas de masse.
+Complément échographique : formation hypoéchogène.
+Conclusion : ACR 4 à droite.
+
+MAMMOGRAPHIE BILATERALE
+Prénom & Nom : TEST DEUX DATE : 02.01.26
+Densité : seins de type C
+Sein gauche : pas de masse.
+Sein droit : presence d'une masse spiculee.
+Conclusion : ACR 1 à gauche.
+Complément échographique : formation hypoéchogène."""
+
+
+def test_inverse_order_inside_each_report_when_file_has_multiple_reports():
+    """Ordre inversé + rapports multiples : aucune section n'est mélangée ou perdue."""
+    blocks = split_multiple_reports(MULTI_WITH_INVERSED_ORDERS)
+    assert len(blocks) == 2
+
+    try:
+        reports = [split_sections(fold(block)) for block in blocks]
+    except NotImplementedError:
+        pytest.xfail("Sprint 4 (S4-MA-1)")
+
+    assert set(reports[0]) == {"entete", "densite", "sein_droit", "sein_gauche", "echo", "conclusion"}
+    for s in reports:
+        assert "masse spiculee" in s["sein_droit"]
+        assert "masse spiculee" not in s["sein_gauche"]
+        assert "pas de masse" in s["sein_gauche"]
+        assert "formation hypoechogene" in s["echo"]
+    assert "acr 4" in reports[0]["conclusion"]
+    assert "acr 4" not in reports[1]["conclusion"]
+    assert "acr 1" in reports[1]["conclusion"]
+    # Les contenus d'un compte rendu ne fuient pas vers l'autre.
+    assert "type b" in reports[0]["densite"]
+    assert "type c" in reports[1]["densite"]
+    assert "test un" in reports[0]["entete"]
+    assert "test deux" in reports[1]["entete"]
