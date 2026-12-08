@@ -33,8 +33,14 @@ CASES = [
     ("absence de masse evidente", ["masse"], None),
     # « absence de calcifications vasculaires » n'exclut pas les autres calcifications
     ("absence de calcifications vasculaires", ["calcification"], None),
+    # --- vrais exemples anonymisés : formulations rencontrées dans les rapports, sans donnée patiente ---
+    ("Absence de masse suspecte.", ["masse"], None),  # négation QUALIFIÉE, pas absence totale
+    ("Absence de masse évidente.", ["masse"], None),  # idem
+    ("Absence de calcifications vasculaires.", ["calcification"], None),  # catégorie vasculaire seulement
+    ("Aires ganglionnaires : libres.", ["adenopathie"], 0),  # absence explicite sans mot de négation
     # non mentionné
     ("aspect normal du revetement cutane et du mamelon", ["masse"], None),
+    ("Aspect normal du revêtement cutané et du mamelon.", ["masse"], None),  # formulation accentuée réelle
 ]
 
 
