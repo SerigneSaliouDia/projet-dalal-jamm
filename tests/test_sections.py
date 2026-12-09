@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from dalal_jamm.reports.sections import (
     fold,
     is_mammography,
