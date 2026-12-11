@@ -18,6 +18,11 @@ data/
 
 Les dossiers `interim/`, `processed/`, `private/` et `outputs/` sont créés par
 `dalal_jamm.config.ensure_dirs()`.
+L'audit BI-RADS (`scripts/audit_birads.py`) lit directement les DOCX définis par `DALAL_REPORTS_DIR`
+(par défaut `raw/reports`). Il écrit `interim/birads_audit.csv` avec des identifiants synthétiques,
+sans texte de rapport ni nom de patiente, ainsi que `interim/birads_radiologist_review.csv` pour
+la validation des cas ambigus. La correspondance avec les fichiers sources est conservée localement
+dans `private/birads_audit_lookup.csv`. Ces fichiers restent hors Git.
 
 ## Si vos données sont ailleurs (ex. `C:\MAMMO`)
 

@@ -241,9 +241,9 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Babel — branche `sprint-05/babel` (~8 h)
 
-- [ ] **S5-BA-1** — Audit BI-RADS sur les 283 rapports : export des cas ambigus ou contradictoires · ~3 h
-- [ ] **S5-BA-2** — Relecture manuelle des cas exportés et ajout des cas aux tests · ~3 h
-- [ ] **S5-BA-3** — Tableau des contradictions à faire valider par un radiologue · ~2 h
+- [x] **S5-BA-1** — Audit BI-RADS sur les 283 rapports : export des cas ambigus ou contradictoires · ~3 h
+- [x] **S5-BA-2** — Relecture manuelle des cas exportés et ajout des cas aux tests · ~3 h
+- [x] **S5-BA-3** — Tableau des cas ambigus à faire valider par un radiologue · ~2 h
 
 ---
 
