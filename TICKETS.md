@@ -206,8 +206,8 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Manou — branche `sprint-04/manou` (~8 h)
 
-- [ ] **S4-MA-1** — `reports/sections.py` : découpage par position des en-têtes (densité, sein D/G, écho, conclusion) · ~5 h
-- [ ] **S4-MA-2** — Découpage des rapports multiples dans un même fichier · ~3 h
+- [x] **S4-MA-1** — `reports/sections.py` : découpage par position des en-têtes (densité, sein D/G, écho, conclusion) · ~5 h
+- [x] **S4-MA-2** — Découpage des rapports multiples dans un même fichier · ~3 h
 
 ### Babel — branche `sprint-04/babel` (~7 h)
 
