@@ -230,8 +230,8 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Saliou — branche `sprint-05/saliou` (~8 h)
 
-- [ ] **S5-SA-1** — `reports/birads.py` : segmentation autour de chaque ACR, côté le plus proche dans le même segment · ~6 h
-- [ ] **S5-SA-2** — Cas particuliers : droit/droite/sein droit, chiffres romains, 4A-4C, caractères parasites · ~2 h
+- [x] **S5-SA-1** — `reports/birads.py` : segmentation autour de chaque ACR, côté le plus proche dans le même segment · ~6 h
+- [x] **S5-SA-2** — Cas particuliers : droit/droite/sein droit, chiffres romains, 4A-4C, caractères parasites · ~2 h
 
 ### Manou — branche `sprint-05/manou` (~8 h)
 
