@@ -4,8 +4,6 @@ import pytest
 
 from dalal_jamm.reports.birads import extract_birads
 
-XF = pytest.mark.xfail(raises=NotImplementedError, reason="Sprint 5 (S5-SA-1)")
-
 # (conclusion normalisée, droite, gauche)
 LATERALISED = [
     ("examen mammographique classe acr 4 a droite et acr 2 a gauche.", "4", "2"),
@@ -19,7 +17,7 @@ LATERALISED = [
 ]
 
 
-@XF
+
 @pytest.mark.parametrize("text,right,left", LATERALISED)
 def test_lateralised(text, right, left):
     r = extract_birads(text)
@@ -27,13 +25,13 @@ def test_lateralised(text, right, left):
     assert r.contradiction is False
 
 
-@XF
+
 def test_bilateral():
     r = extract_birads("examen mammographique classe acr 2 bilateral.")
     assert (r.global_, r.right, r.left, r.laterality) == ("2", "2", "2", "bilateral")
 
 
-@XF
+
 @pytest.mark.parametrize(
     "roman,expected",
     [("i", "1"), ("ii", "2"), ("iii", "3"), ("iv", "4"), ("v", "5"), ("vi", "6")],
@@ -43,7 +41,7 @@ def test_roman_numerals(roman, expected):
     assert r.global_ == expected
 
 
-@XF
+
 @pytest.mark.parametrize("subclass", ["4a", "4b", "4c"])
 def test_birads_four_subclasses(subclass):
     r = extract_birads(f"examen classe acr {subclass} a droite.")
@@ -51,7 +49,7 @@ def test_birads_four_subclasses(subclass):
     assert r.left is None
 
 
-@XF
+
 def test_same_side_two_values_is_contradiction():
     r = extract_birads("acr 2 a droite. par ailleurs acr 3 a droite.")
     assert r.contradiction is True

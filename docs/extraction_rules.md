@@ -30,6 +30,27 @@ Observations faites sur les vrais rapports (sans aucun nom de patiente).
 | Formulations de conclusion : `class` (faute), `à droit`, `ACR 1 gauche et ACR 3 droit`, `ACR 2 bilatéral`, `adéno fibrome` (avec espace). | Tests BI-RADS ajoutés ; dictionnaire de termes tolérant aux variantes. |
 | Écho : la latéralité est dans la phrase (« … quadrant inféro-externe droit »), pas dans un titre ; dimensions `6 x 4.5 mm`, `4 mm de grand axe`. | Côté déterminé phrase par phrase ; décimales à point acceptées. |
 
+## Règles de calcul de birads_global (S5-MA-3)
+
+Le `birads_global` est la valeur BI-RADS la plus élevée entre les deux seins.
+
+| Situation | birads_global | Exemple |
+|---|---|---|
+| Valeur bilatérale unique | cette valeur | « ACR 2 bilatéral » → `2` |
+| Deux valeurs latéralisées | max(droite, gauche) | ACR 4 droit, ACR 1 gauche → `4` |
+| Une seule valeur latéralisée | cette valeur | « ACR 3 à droite » seul → `3` |
+| Valeur sans latéralité | cette valeur | « BI-RADS II » seul → `2` |
+| Contradiction sur un côté | non calculable | `contradiction = True`, `birads_global = None` |
+
+**Ordre de comparaison** : 0 < 1 < 2 < 3 < 4A < 4B < 4C < 5 < 6.
+
+**Règles strictes** :
+- Le BI-RADS est lu **uniquement dans la conclusion** (jamais dans l'indication clinique, qui peut citer un ACR antérieur).
+- Deux valeurs différentes pour le **même côté** = contradiction signalée (`contradiction = True`, `note` explicative). Aucune valeur n'est choisie en silence.
+- Une valeur n'est **jamais recopiée** sur l'autre côté, sauf mention explicite « bilatéral ».
+- Les sous-classes 4A, 4B, 4C sont conservées telles quelles (pas réduites à « 4 »).
+- Les chiffres romains (BI-RADS I à VI) sont convertis en chiffres arabes (1 à 6).
+
 ## Questions à poser à un radiologue
 
 1. « Aspect normal du revêtement cutané et du mamelon » vaut-il « pas de rétraction mamelonnaire » ?
