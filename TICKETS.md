@@ -230,14 +230,14 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Saliou — branche `sprint-05/saliou` (~8 h)
 
-- [ ] **S5-SA-1** — `reports/birads.py` : segmentation autour de chaque ACR, côté le plus proche dans le même segment · ~6 h
-- [ ] **S5-SA-2** — Cas particuliers : droit/droite/sein droit, chiffres romains, 4A-4C, caractères parasites · ~2 h
+- [x] **S5-SA-1** — `reports/birads.py` : segmentation autour de chaque ACR, côté le plus proche dans le même segment · ~6 h
+- [x] **S5-SA-2** — Cas particuliers : droit/droite/sein droit, chiffres romains, 4A-4C, caractères parasites · ~2 h
 
 ### Manou — branche `sprint-05/manou` (~8 h)
 
-- [ ] **S5-MA-1** — Contradictions et cohérence (même côté, valeurs divergentes) ; champ `note` · ~3 h
-- [ ] **S5-MA-2** — `reports/density.py` : densité par sein, sans recopie · ~3 h
-- [ ] **S5-MA-3** — Règles de calcul de `birads_global` documentées dans `docs/extraction_rules.md` · ~2 h
+- [x] **S5-MA-1** — Contradictions et cohérence (même côté, valeurs divergentes) ; champ `note` · ~3 h
+- [x] **S5-MA-2** — `reports/density.py` : densité par sein, sans recopie · ~3 h
+- [x] **S5-MA-3** — Règles de calcul de `birads_global` documentées dans `docs/extraction_rules.md` · ~2 h
 
 ### Babel — branche `sprint-05/babel` (~8 h)
 
