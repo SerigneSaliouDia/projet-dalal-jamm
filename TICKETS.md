@@ -260,13 +260,13 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Saliou — branche `sprint-06/saliou` (~7 h)
 
-- [ ] **S6-SA-1** — `reports/negation.py` : portée de la négation (listes coordonnées, « mais », « sans », « avec ») · ~5 h
+- [x] **S6-SA-1** — `reports/negation.py` : portée de la négation (listes coordonnées, « mais », « sans », « avec ») · ~5 h
 - [ ] **S6-SA-2** — Cas limites : « sans… mais présence de… », négation sur plusieurs propositions · ~2 h
 
 ### Manou — branche `sprint-06/manou` (~8 h)
 
-- [ ] **S6-MA-1** — `reports/signs.py` : signes par côté avec 3 états · ~6 h
-- [ ] **S6-MA-2** — Colonnes `evidence_<signe>_<côté>` (phrase originale déclenchante) · ~2 h
+- [x] **S6-MA-1** — `reports/signs.py` : signes par côté avec 3 états · ~6 h
+- [x] **S6-MA-2** — Colonnes `evidence_<signe>_<côté>` (phrase originale déclenchante) · ~2 h
 
 ### Babel — branche `sprint-06/babel` (~8 h)
 
