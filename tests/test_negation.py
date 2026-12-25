@@ -4,11 +4,7 @@ Quand vous implémentez `extract_sign_state`, retirez le marqueur xfail.
 États : 1 = présent, 0 = absence explicitement écrite, None = non mentionné.
 """
 
-import pytest
-
 from dalal_jamm.reports.negation import extract_sign_state
-
-XF = pytest.mark.xfail(raises=NotImplementedError, reason="Sprint 6 (S6-SA-1)")
 
 CASES = [
     ("absence d'asymetrie de densite", ["asymetrie"], 0),
@@ -44,7 +40,9 @@ CASES = [
 ]
 
 
-@XF
+import pytest
+
+
 @pytest.mark.parametrize("text,terms,expected", CASES)
 def test_sign_state(text, terms, expected):
     assert extract_sign_state(text, terms) == expected
