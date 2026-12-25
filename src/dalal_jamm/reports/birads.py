@@ -30,6 +30,12 @@ def _normalize_value(raw: str) -> str:
     return low
 
 
+def _value_rank(value: str) -> tuple[int, int]:
+    suffix_rank = {"": 0, "A": 1, "B": 2, "C": 3}
+    suffix = value[1:] if len(value) > 1 else ""
+    return int(value[0]), suffix_rank[suffix]
+
+
 @dataclass
 class BiradsResult:
     global_: str | None = None   # valeur unique valable pour les deux seins
@@ -105,7 +111,8 @@ def extract_birads(conclusion_norm: str) -> BiradsResult:
 
     result.right = right_vals[0] if right_vals else None
     result.left = left_vals[0] if left_vals else None
-    result.global_ = global_vals[0] if global_vals else None
+    all_values = global_vals + right_vals + left_vals
+    result.global_ = max(all_values, key=_value_rank) if all_values else None
 
     if result.right and result.left:
         result.laterality = "asymetrique" if result.right != result.left else "bilateral"

@@ -271,8 +271,8 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 ### Babel — branche `sprint-06/babel` (~8 h)
 
 - [ ] **S6-BA-1** — Test de non-régression : comparer ancienne et nouvelle extraction sur les 283 et lister les différences · ~3 h
-- [ ] **S6-BA-2** — Règles écrites (opacité ≠ masse, etc.) dans `docs/extraction_rules.md` · ~3 h
-- [ ] **S6-BA-3** — Liste des termes ambigus à faire valider par un radiologue (opacité, ganglion, plage...) · ~2 h
+- [x] **S6-BA-2** — Règles écrites (opacité ≠ masse, etc.) dans `docs/extraction_rules.md` · ~3 h
+- [x] **S6-BA-3** — Liste des termes ambigus à faire valider par un radiologue (opacité, ganglion, plage...) · ~2 h
 
 ---
 
