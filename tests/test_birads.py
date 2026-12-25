@@ -31,6 +31,17 @@ def test_bilateral():
     assert (r.global_, r.right, r.left, r.laterality) == ("2", "2", "2", "bilateral")
 
 
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("acr 4a a droite et acr 2 a gauche", "4A"),
+        ("acr 4c a droite", "4C"),
+        ("bi-rads ii", "2"),
+    ],
+)
+def test_global_is_highest_available_value(text, expected):
+    assert extract_birads(text).global_ == expected
+
 
 @pytest.mark.parametrize(
     "roman,expected",

@@ -24,6 +24,11 @@ sans texte de rapport ni nom de patiente, ainsi que `interim/birads_radiologist_
 la validation des cas ambigus. La correspondance avec les fichiers sources est conservée localement
 dans `private/birads_audit_lookup.csv`. Ces fichiers restent hors Git.
 
+L'instantané des signes (`scripts/audit_signs.py`) écrit `interim/signs_snapshot.csv` avec des
+identifiants synthétiques et les états extraits uniquement, sans texte source ni phrase d'évidence.
+Il sert de référence future : en l'absence d'un ancien extracteur ou de ses résultats, ce n'est pas
+une comparaison de non-régression historique et cela ne valide pas la justesse clinique des états.
+
 ## Si vos données sont ailleurs (ex. `C:\MAMMO`)
 
 Ne les déplacez pas : indiquez leur emplacement avec des variables d'environnement (voir `.env.example`),

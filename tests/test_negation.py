@@ -8,8 +8,6 @@ import pytest
 
 from dalal_jamm.reports.negation import extract_sign_state
 
-XF = pytest.mark.xfail(raises=NotImplementedError, reason="Sprint 6 (S6-SA-1)")
-
 CASES = [
     ("absence d'asymetrie de densite", ["asymetrie"], 0),
     ("pas d'asymetrie de densite", ["asymetrie"], 0),
@@ -44,7 +42,6 @@ CASES = [
 ]
 
 
-@XF
 @pytest.mark.parametrize("text,terms,expected", CASES)
 def test_sign_state(text, terms, expected):
     assert extract_sign_state(text, terms) == expected
