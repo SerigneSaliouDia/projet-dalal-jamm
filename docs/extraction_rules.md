@@ -91,3 +91,38 @@ Règles générales :
 | Plage / plage dense | Est-ce une asymétrie, une opacité ou une simple densité normale ? | Ne pas déduire un signe sans confirmation du contexte. |
 | Dystrophie / rétention / contour irrégulier | S'agit-il d'un signe exploitable distinct ou d'une description de masse / distorsion ? | Ne pas fusionner automatiquement dans un autre signe. |
 | Calcification vasculaire / séquellaire | Une telle mention doit-elle compter comme calcification présente ou comme absence de calcification suspecte ? | Catégorie à part ; valeur `null` pour la négation globale. |
+
+## Dimensions et localisation (Sprint 7)
+
+- Les dimensions ne sont extraites que si une unité `mm` ou `cm` est écrite. Une suite de nombres sans
+  unité n'est pas interprétée.
+- Les dimensions sont converties en millimètres (`longueur_mm`, `largeur_mm`, `profondeur_mm`) et la
+  forme d'origine ainsi que l'unité source restent disponibles (`brut`, `unite_source`). Une dimension
+  unique ne renseigne que `longueur_mm`.
+- Une distance explicitement donnée « du/au mamelon » appartient à la localisation, pas aux dimensions
+  de la lésion ; `distance_mamelon_cm` est normalisée en centimètres.
+- Les quadrants explicitement nommés sont normalisés en `QSE`, `QIE`, `QSI` ou `QII`. L'heure est
+  retournée sous la forme `3h` à `12h`, uniquement pour une valeur écrite entre 1 et 12.
+- Les champs absents restent `None`. Ces fonctions n'attribuent pas de latéralité.
+
+### Formulations relevées sur le corpus local (S7-BA-3)
+
+Un balayage de 283 fichiers DOCX a isolé 292 comptes rendus mammographiques. Le relevé ci-dessous
+compte les occurrences de motifs médicaux prédéfinis ; il ne conserve ni texte brut, ni identité, ni
+identifiant de compte rendu. Les nombres sont des occurrences, pas des comptes rendus uniques.
+
+| Formulation ou motif | Occurrences | Conséquence pour l'extraction |
+|---|---:|---|
+| « quadrant supéro-externe » | 113 | Normalisé en `QSE`. |
+| « quadrant inféro-externe » | 19 | Normalisé en `QIE`. |
+| « quadrant supéro-interne » / « quadrant inféro-interne » | 17 / 17 | Normalisés en `QSI` / `QII`. |
+| « union des quadrants … » | 47 | Localisation plus large qu'un quadrant unique ; reste non classée dans les quatre quadrants simples. |
+| « rétro-aréolaire » | 45 | Région distincte d'un quadrant ; ne pas convertir en quadrant. |
+| « péri-aréolaire » | 1 | Formulation rare ; conservée comme région non classée par l'extracteur actuel. |
+| Repère horaire écrit avec `h` | 47 | Normalisé en heure `1h` à `12h` si valide. |
+| Mention de « grand axe » / « petit axe » | 53 / 35 | La mesure chiffrée et son unité sont extraites ; l'axe décrit n'est pas inféré. |
+| « mesurant » | 49 | Introduit souvent une mesure ; la valeur n'est retenue qu'avec unité explicite. |
+| Dimensions avec `x` et unité | 144 | Dimensions extraites et converties en millimètres ; la chaîne source reste disponible. |
+| Décimales avec point avant `mm` / `cm` | 71 | Le point décimal est pris en charge. |
+
+Ce relevé est limité aux motifs listés et ne constitue pas un audit exhaustif des formulations du corpus.
