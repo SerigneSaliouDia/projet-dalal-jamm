@@ -300,9 +300,9 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Babel — branche `sprint-07/babel` (~8 h)
 
-- [ ] **S7-BA-1** — `reports/measurements.py` : dimensions, quadrant, heure, distance au mamelon · ~4 h
-- [ ] **S7-BA-2** — Tests des mesures · ~2 h
-- [ ] **S7-BA-3** — Documenter les formulations rares rencontrées · ~2 h
+- [x] **S7-BA-1** — `reports/measurements.py` : dimensions, quadrant, heure, distance au mamelon · ~4 h
+- [x] **S7-BA-2** — Tests des mesures · ~2 h
+- [x] **S7-BA-3** — Documenter les formulations rares rencontrées · ~2 h
 
 ---
 
