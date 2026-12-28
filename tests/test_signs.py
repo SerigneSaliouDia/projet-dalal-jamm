@@ -1,7 +1,5 @@
 """Tests pour extract_signs (S6-MA-1) et colonnes evidence (S6-MA-2)."""
 
-import pytest
-
 from dalal_jamm.reports.signs import extract_signs
 
 
