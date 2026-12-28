@@ -57,3 +57,37 @@ Le `birads_global` est la valeur BI-RADS la plus élevée entre les deux seins.
 2. « Absence de masse suspecte » : le radiologue exclut-il toute masse ou seulement les masses suspectes ?
 3. Un « ganglion intra-mammaire » compte-t-il comme adénopathie ?
 4. « Formation kystique » à l'écho équivaut-elle à un kyste ?
+
+## Règles des signes radiologiques à trois états (Sprint 6)
+
+Chaque signe est extrait séparément pour le sein droit, le sein gauche et, uniquement si le
+rapport l'indique explicitement, pour les deux seins.
+
+| État | Valeur | Condition |
+|---|---:|---|
+| Présent | `1` | Une formulation positive attribue clairement le signe au côté. |
+| Absent | `0` | Une négation explicite porte sur le signe concerné ou une formulation équivalente comme « aires ganglionnaires libres ». |
+| Non mentionné | `null` | Le signe n'est pas cité ou la négation ne porte que sur une sous-catégorie, par exemple « suspecte », « évidente » ou « vasculaire ». |
+
+Règles générales :
+- Chaque valeur structurée conserve dans `evidence_<signe>_<côté>` la phrase originale déclenchante.
+- Une négation en liste couvre les termes coordonnés : « pas de masse, de distorsion ou d'asymétrie ».
+- Une négation associée à « mais » ou à une nouvelle proposition ne remet pas en présence les signes présents
+  dans une proposition indépendante.
+- « Avec présence de » exprime la présence du signe désigné, même si une autre proposition est négative.
+- Une négation qualifiée reste `null` tant qu'elle ne peut pas être comprise comme une négation totale du signe.
+- « Opacité » n'est pas automatiquement une masse.
+- « Ganglion », « aire ganglionnaire » ou « ganglionnaire » ne devient une adénopathie que selon la
+  formulation et la latéralité explicites.
+- Aucun signe n'est recopié d'un côté vers l'autre.
+
+## Termes ambigus à faire valider par un radiologue (Sprint 6)
+
+| Terme | Question | Traitement provisoire |
+|---|---|---|
+| Opacité | S'agit-il d'une masse, d'une zone asymétrique ou d'une autre anomalie ? | Ne pas classer automatiquement comme masse. |
+| Masse évidente / suspecte | La négation exclut-elle toutes les masses ou seulement une catégorie ? | Valeur `null` pour la négation qualifiée. |
+| Ganglion / ganglionnaire / aire ganglionnaire | Quand faut-il retourner `adénopathie = 1` ou `0` ? | Présence = `1` ; « aires libres » = `0` ; terme anatomique isolé = `null` si ambigu. |
+| Plage / plage dense | Est-ce une asymétrie, une opacité ou une simple densité normale ? | Ne pas déduire un signe sans confirmation du contexte. |
+| Dystrophie / rétention / contour irrégulier | S'agit-il d'un signe exploitable distinct ou d'une description de masse / distorsion ? | Ne pas fusionner automatiquement dans un autre signe. |
+| Calcification vasculaire / séquellaire | Une telle mention doit-elle compter comme calcification présente ou comme absence de calcification suspecte ? | Catégorie à part ; valeur `null` pour la négation globale. |
