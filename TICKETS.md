@@ -289,8 +289,8 @@ Durée prévue : **17 semaines** (jusqu'au 05/02/2027), soit environ 4 mois. Les
 
 ### Saliou — branche `sprint-07/saliou` (~8 h)
 
-- [ ] **S7-SA-1** — `reports/echo.py` : lésions par côté, descriptions, caractéristiques (sans tout transformer en kyste) · ~6 h
-- [ ] **S7-SA-2** — Tests de l'écho (kyste, galactocèle, ectasie, formation, adénopathie) · ~2 h
+- [x] **S7-SA-1** — `reports/echo.py` : lésions par côté, descriptions, caractéristiques (sans tout transformer en kyste) · ~6 h
+- [x] **S7-SA-2** — Tests de l'écho (kyste, galactocèle, ectasie, formation, adénopathie) · ~2 h
 
 ### Manou — branche `sprint-07/manou` (~8 h)
 
