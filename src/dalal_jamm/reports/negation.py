@@ -6,40 +6,70 @@ import re
 
 from dalal_jamm.reports.normalize import normalize
 
-_ALIASES = {
-    "masse": ("masse", "nodule"),
+_ALIASES: dict[str, tuple[str, ...]] = {
+    "masse": ("masse", "masses", "nodule", "nodules"),
     "calcification": (
         "calcification",
         "calcifications",
         "microcalcification",
         "microcalcifications",
     ),
-    "distorsion": ("distorsion architecturale", "distorsion"),
-    "asymetrie": ("asymetrie",),
+    "distorsion": ("distorsion", "distorsions", "distorsion architecturale"),
+    "asymetrie": ("asymetrie", "asymetries"),
     "adenopathie": (
         "adenopathie",
+        "adenopathies",
         "ganglion",
+        "ganglions",
         "ganglionnaire",
+        "ganglionnaires",
         "aire ganglionnaire",
         "aires ganglionnaires",
     ),
-    "retraction": ("retraction", "retraction mamelonnaire"),
+    "retraction": (
+        "retraction",
+        "retractions",
+        "retraction mamelonnaire",
+        "retractions mamelonnaires",
+    ),
 }
 
-_NEGATION_PREFIXES = (
-    r"\b(?:absence|pas|sans|aucune|aucun|non)\b",
+# Frontières fortes : on ne fait jamais traverser une négation par une nouvelle phrase.
+_REPORT_BOUNDARY = re.compile(r"[.;:!?\n]")
+# Connecteurs adversatifs : la proposition suivante a sa propre polarité.
+_CONTRAST = re.compile(
+    r"\b(?:mais|cependant|toutefois|neanmoins|en\s+revanche|par\s+contre|"
+    r"alors\s+que|tandis\s+que)\b"
 )
-_PRESENCE_PATTERNS = (
-    r"\bpresence\s+d['euiun]*",
-    r"\bmise\s+en\s+evidence\s+d['euiun]*",
-    r"\bavec\s+(?:presence|de)\b",
+# Marqueurs de présence : ils réinitialisent la portée d'une négation antérieure.
+_POSITIVE_MARKER = re.compile(
+    r"\b(?:presence|presente?s?|avec|on\s+note|il\s+existe|"
+    r"mise\s+en\s+evidence|retrouvee?s?|objectivee?s?)\b"
 )
-_QUALIFIERS = (
-    "suspecte",
-    "suspect",
-    "evidente",
-    "evident",
-    "vasculaire",
+# « et » / « ou » ne relient une liste niée que s'ils sont suivis d'un coordonnant
+# de liste (« et de … », « ou d'… »). Sinon ils ouvrent une nouvelle proposition.
+_CLAUSE_CONJUNCTION = re.compile(
+    r"\b(?:et|ou)\b(?!\s+(?:de|d['’]|du|des|la|le|les|l['’]))"
+)
+
+_NEGATION_CUE = re.compile(r"\b(?:absence|pas|sans|aucune?|ni|non)\b")
+_POST_NEGATION = re.compile(
+    r"\b(?:absente?s?|inexistante?s?|non\s+retrouvee?s?|"
+    r"non\s+visualisee?s?|non\s+presente?s?|"
+    r"n'est\s+pas\s+retrouvee?s?)\b"
+)
+# Une négation suivie d'un qualificatif ne nie qu'une sous-catégorie :
+# « absence de masse suspecte » ne veut pas dire « pas de masse ».
+_QUALIFIER = re.compile(
+    r"\b(?:suspect(?:e|es)?|evident(?:e|es)?|vasculaires?|sequel+aires?|"
+    r"benign?e?s?|benin(?:s)?|malign?e?s?|malin(?:s)?|kystiques?|palpables?)\b"
+)
+_QUALIFIER_STOP = re.compile(r"[,;:!?\n]|\b(?:et|ou|mais|avec|sans|ni)\b")
+_LIST_CONTINUATION = re.compile(
+    r"^(?:et|ou|ni|ainsi\s+que|de|d['’]|du|des|la|le|les|l['’])\b"
+)
+_ADENOPATHIE_ABSENCE = re.compile(
+    r"\b(?:libres?|non\s+palpables?|normales?|normaux?)\b"
 )
 
 
@@ -53,87 +83,86 @@ def _term_pattern(term: str) -> re.Pattern[str]:
     return re.compile(r"\b(?:%s)\b" % "|".join(re.escape(alias) for alias in aliases))
 
 
-def _is_in_negative_scope(text: str, term_match: re.Match[str]) -> tuple[bool, str | None]:
-    start = max(0, term_match.start() - 100)
-    prefix = text[start : term_match.start()]
-    negative_match = None
-    for match in re.finditer("|".join(_NEGATION_PREFIXES), prefix):
-        negative_match = match
-    if negative_match is None:
-        if "libres" in text[max(term_match.start(), 0) : term_match.end() + 20]:
-            return True, None
-        return False, None
-
-    segment_end = term_match.end()
-    while segment_end < len(text) and text[segment_end] not in ".;?!\n":
-        segment_end += 1
-    segment = text[term_match.start():segment_end]
-    for qualifier in _QUALIFIERS:
-        if qualifier in segment:
-            return True, "qualified"
-    return True, None
+def _is_adenopathie(term: str) -> bool:
+    return normalize(term).strip() == "adenopathie"
 
 
-def _has_explicit_presence(text: str, term_match: re.Match[str]) -> bool:
-    start = max(0, term_match.start() - 80)
-    prefix = text[start : term_match.start()]
-    if re.search(r"\bpresence\b", prefix):
-        return True
-    if any(re.search(pattern, prefix) for pattern in _PRESENCE_PATTERNS):
-        return True
+def _last_reset_before(text: str, position: int) -> int:
+    """Position après laquelle une négation antérieure ne porte plus sur `position`."""
+    start = 0
+    for pattern in (_REPORT_BOUNDARY, _CONTRAST, _POSITIVE_MARKER, _CLAUSE_CONJUNCTION):
+        for match in pattern.finditer(text, 0, position):
+            start = max(start, match.end())
 
-    positive_tail = text[term_match.start() : min(len(text), term_match.end() + 60)]
-    positive_words = (
-        "focale",
-        "spiculee",
-        "suspecte",
-        "visible",
-        "palpable",
-        "presente",
-        "associee",
-        "associees",
-        "predominant",
-        "predominante",
-    )
-    return any(re.search(rf"\b{word}\b", positive_tail) for word in positive_words)
+    for comma in re.finditer(r",", text[:position]):
+        after = comma.end()
+        rest = text[after:].lstrip()
+        if rest and not _LIST_CONTINUATION.match(rest):
+            start = max(start, after)
+    return start
+
+
+def _is_qualified_negation(text: str, match: re.Match[str]) -> bool:
+    tail = text[match.end() : min(len(text), match.end() + 60)]
+    stop = _QUALIFIER_STOP.search(tail)
+    if stop is not None:
+        tail = tail[: stop.start()]
+    return _QUALIFIER.search(tail) is not None
+
+
+def _classify_occurrence(text: str, term: str, match: re.Match[str]) -> str:
+    """Classe une occurrence : 'negative', 'qualified' ou 'positive'."""
+    if _is_adenopathie(term):
+        tail = text[match.start() : min(len(text), match.end() + 40)]
+        boundary = re.search(r"[.;!?\n]", tail)
+        if boundary is not None:
+            tail = tail[: boundary.start()]
+        if _ADENOPATHIE_ABSENCE.search(tail):
+            return "negative"
+
+    clause_start = _last_reset_before(text, match.start())
+    if _NEGATION_CUE.search(text[clause_start : match.start()]):
+        return "qualified" if _is_qualified_negation(text, match) else "negative"
+
+    # Négation postposée : « masse absente », « masse non retrouvée ».
+    tail = text[match.end() : min(len(text), match.end() + 40)]
+    stop = _QUALIFIER_STOP.search(tail)
+    if stop is not None:
+        tail = tail[: stop.start()]
+    if _POST_NEGATION.search(tail):
+        return "negative"
+
+    return "positive"
+
+
+def _state_for_term(text: str, term: str) -> int | None:
+    pattern = _term_pattern(term)
+    matches = list(pattern.finditer(text))
+    if not matches:
+        return None
+
+    classifications = {_classify_occurrence(text, term, match) for match in matches}
+    if "positive" in classifications:
+        return 1
+    if "negative" in classifications:
+        return 0
+    # Seulement des négations qualifiées : signe non mentionné de façon exploitable.
+    return None
 
 
 def extract_sign_state(text_norm: str, terms: list[str]) -> int | None:
     """1 = signe présent ; 0 = absence explicitement écrite ; None = non mentionné. Gère les négations
     en liste ('pas de A, de B ou d'C') et les propositions ('présence de A, sans B').
 
-    Ticket : S6-SA-1
+    Ticket : S6-SA-1, S6-SA-2
     """
     text = normalize(text_norm)
-    if not text:
+    if not text or not terms:
         return None
 
-    if len(terms) != 1:
-        for term in terms:
-            state = extract_sign_state(text_norm, [term])
-            if state is not None:
-                return state
-        return None
-
-    term = terms[0]
-    pattern = _term_pattern(term)
-    matches = list(pattern.finditer(text))
-    if not matches:
-        return None
-
-    has_presence = False
-    for match in matches:
-        if term == "adenopathie":
-            local = text[max(0, match.start() - 35) : match.end() + 35]
-            if re.search(r"\b(?:libres?|non\s+palpables?|absentes?|sans)\b", local):
-                return 0
-
-        negative, qualifier = _is_in_negative_scope(text, match)
-        if negative:
-            if qualifier == "qualified":
-                continue
-            return 0
-        if _has_explicit_presence(text, match):
-            has_presence = True
-
-    return 1 if has_presence else None
+    states = [_state_for_term(text, term) for term in terms]
+    if 1 in states:
+        return 1
+    if 0 in states:
+        return 0
+    return None
