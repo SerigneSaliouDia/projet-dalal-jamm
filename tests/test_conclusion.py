@@ -1,5 +1,3 @@
-import pytest
-
 from dalal_jamm.reports.conclusion import extract_conclusion
 
 TEXT = (
